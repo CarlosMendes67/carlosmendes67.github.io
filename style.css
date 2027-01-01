@@ -1,10 +1,10 @@
-/* Quatro perguntas, quatro cores: cada faixa usa a cor e a letra do projeto que responde. */
+/* Três perguntas, três cores: cada faixa usa a cor e a letra do projeto que responde. */
 @font-face{font-family:Archivo;src:url(assets/fonts/Archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(assets/fonts/BarlowCondensed_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
 --fundo:#F3F4F1;--tinta:#111214;--suave:#50555C;--linha:#C9CDC7;--branco:#FFFFFF;
---laranja:#FF5B1F;--grafite:#1D2124;--cereja:#5A1424;--amarelo:#FFC72C;
+--laranja:#FF5B1F;--cereja:#5A1424;--amarelo:#FFC72C;
 --creme:#FFF7F3;--creme-suave:#E9CFCB;--cereja-forte:#7A2438;--cinza-claro:#B4BAC0;--realce:#FFE2C9;--papel-linha:#DDE1E4;
 --aco:#8D8D92;--vermelho:#E0322F;--azul:#2F6FED;--verde:#2DB24A;--ouro:#FFC72C;--casa:#2A2C31;
 --letra:Archivo,system-ui,sans-serif;--serifa:"Instrument Serif",Georgia,serif;--barra:"Barlow Condensed","Arial Narrow",sans-serif;
@@ -30,18 +30,16 @@ a,button,label,input{touch-action:manipulation}
 .abertura{padding-block:clamp(20px,4vh,52px) clamp(28px,5vh,56px)}
 h1{font-size:clamp(44px,8vw,112px);line-height:.94;font-stretch:78%;letter-spacing:-.015em;max-width:11em}
 .abertura p{margin-top:20px;font-size:clamp(18px,1.7vw,22px);line-height:1.4;color:var(--suave);max-width:36em}
-.perguntas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.perguntas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .perguntas a{text-wrap:balance;display:flex;align-items:flex-end;min-height:clamp(150px,30vh,260px);padding:20px clamp(14px,1.8vw,28px) 22px;font-size:clamp(22px,2.3vw,34px);line-height:1.05;text-decoration:none}
 .perguntas span{transition:transform .3s var(--curva)}
 .perguntas a:hover span{transform:translateY(-8px)}
 .perguntas a:focus-visible{outline-offset:-6px}
 .laranja{background:var(--laranja);color:var(--tinta)}
-.grafite{background:var(--grafite);color:var(--branco)}
 .cereja{background:var(--cereja);color:var(--creme)}
 .amarelo{background:var(--amarelo);color:var(--tinta)}
 .perguntas .laranja,.faixa.laranja h2{font-weight:800;font-stretch:118%;letter-spacing:-.03em}
 .perguntas .laranja{font-size:clamp(19px,1.95vw,29px)}
-.perguntas .grafite,.faixa.grafite h2{font-weight:800;font-stretch:80%}
 .perguntas .cereja,.faixa.cereja h2{font-family:var(--serifa);font-weight:400;letter-spacing:-.01em}
 .perguntas .cereja{font-size:clamp(26px,2.7vw,40px)}
 .perguntas .amarelo,.faixa.amarelo h2{font-family:var(--barra);font-weight:700}
@@ -57,7 +55,7 @@ h1{font-size:clamp(44px,8vw,112px);line-height:.94;font-stretch:78%;letter-spaci
 .sobre .feito{font-size:16px}
 .ligar{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;background:var(--tinta);color:var(--branco);font-weight:650;text-decoration:none}
 .ligar:hover{text-decoration:underline}
-.grafite .ligar,.cereja .ligar{background:var(--branco);color:var(--tinta)}
+.cereja .ligar{background:var(--branco);color:var(--tinta)}
 .dica{font-size:16px;font-weight:600;margin-bottom:12px}
 @media (min-width:900px){.faixa .wrap{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.faixa:nth-of-type(odd) .sobre{order:2}}
 
@@ -72,18 +70,8 @@ h1{font-size:clamp(44px,8vw,112px);line-height:.94;font-stretch:78%;letter-spaci
 .causas label:hover{box-shadow:inset 0 0 0 2px var(--cinza-claro)}
 .causas input{flex:none;width:22px;height:22px;accent-color:var(--laranja)}
 
-/* 2. mensagem e orçamento */
-.mensagem{border-radius:18px 18px 18px 4px;background:var(--casa);padding:20px 22px;font-size:clamp(19px,1.7vw,22px);line-height:1.8}
-.mensagem button{display:inline;padding:.04em .16em;border:0;border-radius:4px;background:none;box-shadow:inset 0 -2px 0 var(--laranja);color:inherit;font:inherit;text-align:left;cursor:pointer}
-.mensagem button:hover{background:var(--grafite)}
-.mensagem [aria-pressed=true]{background:var(--realce);color:var(--tinta)}
-.folha{margin-top:16px;background:var(--branco);color:var(--tinta);padding:20px 24px;min-height:252px;display:flex;flex-direction:column}
-.folha li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--papel-linha);font-variant-numeric:tabular-nums;animation:entrar .3s var(--curva)}
-.folha .total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:auto;padding-top:14px;font-weight:650}
-.folha output{font-size:32px;font-weight:800;font-stretch:84%;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 2. agenda */
 @keyframes entrar{from{opacity:0;transform:translateY(-8px)}}
-
-/* 3. agenda */
 .dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
 .dois h3{font-size:18px;margin-bottom:12px}
 .agenda{display:grid;gap:6px}
@@ -95,7 +83,7 @@ h1{font-size:clamp(44px,8vw,112px);line-height:.94;font-stretch:78%;letter-spaci
 .livres li{display:grid;place-items:center;min-height:46px;border:1px solid var(--cereja);border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums;animation:entrar .3s var(--curva)}
 .telefone p{margin-top:14px;font-size:16px}
 
-/* 4. barra */
+/* 3. barra */
 .ginasio{background:var(--tinta);color:var(--branco);border-radius:8px;padding:clamp(20px,3vw,36px)}
 .ginasio svg{display:block;width:100%;height:auto;margin-block:12px 8px}
 .ginasio rect{transition:opacity .2s}
@@ -120,6 +108,7 @@ h1{font-size:clamp(44px,8vw,112px);line-height:.94;font-stretch:78%;letter-spaci
 @media (max-width:760px){
 .perguntas{grid-template-columns:repeat(2,minmax(0,1fr))}
 .perguntas a{min-height:132px;padding:16px 14px}
+.perguntas a:first-child{grid-column:1/-1}
 .perguntas .laranja{font-size:20px}
 .topo{gap:8px}.topo nav a{padding:0 9px;font-size:16px}.topo nav{margin-right:-9px}
 }

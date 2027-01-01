@@ -20,25 +20,7 @@ function margem() {
 causas.forEach(c => c.addEventListener('change', margem));
 margem();
 
-// 2. Cada parte da mensagem é uma linha do orçamento
-const partes = [...document.querySelectorAll('.mensagem button')];
-function orcamento() {
-  const ligadas = partes.filter(b => b.getAttribute('aria-pressed') === 'true');
-  const lista = $('linhas');
-  partes.forEach((b, i) => {
-    const existe = lista.querySelector(`[data-i="${i}"]`);
-    if (!ligadas.includes(b)) return existe?.remove();
-    if (existe) return;
-    const li = criar('li', criar('span', b.dataset.linha), criar('b', euros(Number(b.dataset.preco))));
-    li.dataset.i = i;
-    lista.insertBefore(li, [...lista.children].find(o => Number(o.dataset.i) > i) ?? null);
-  });
-  $('total').textContent = euros(ligadas.reduce((t, b) => t + Number(b.dataset.preco), 0));
-}
-partes.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); orcamento(); }));
-orcamento();
-
-// 3. O que está ocupado na agenda não aparece à cliente
+// 2. O que está ocupado na agenda não aparece à cliente
 const horas = [...document.querySelectorAll('.agenda button')];
 function agenda() {
   const livres = horas.filter(b => {
@@ -55,7 +37,7 @@ function agenda() {
 horas.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); agenda(); }));
 agenda();
 
-// 4. Barra de 20 kg: primeiro os discos mais pesados, iguais dos dois lados
+// 3. Barra de 20 kg: primeiro os discos mais pesados, iguais dos dois lados
 const DISCOS = [[25, '--vermelho', 100, 15], [20, '--azul', 100, 14], [15, '--ouro', 100, 12], [10, '--verde', 84, 11], [5, '--branco', 62, 9], [2.5, '--vermelho', 48, 7], [1.25, '--aco', 38, 6]];
 function barra() {
   const peso = Number($('peso').value), lado = [];
