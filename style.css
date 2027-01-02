@@ -55,6 +55,7 @@ h1{font-size:clamp(44px,8vw,112px);line-height:.94;font-stretch:78%;letter-spaci
 .sobre .feito{font-size:16px}
 .ligar{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;background:var(--tinta);color:var(--branco);font-weight:650;text-decoration:none}
 .ligar:hover{text-decoration:underline}
+.laranja .outro{background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
 .cereja .ligar{background:var(--branco);color:var(--tinta)}
 .dica{font-size:16px;font-weight:600;margin-bottom:12px}
 @media (min-width:900px){.faixa .wrap{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.faixa:nth-of-type(odd) .sobre{order:2}}
@@ -100,7 +101,8 @@ h1{font-size:clamp(44px,8vw,112px);line-height:.94;font-stretch:78%;letter-spaci
 @media (min-width:900px){.percurso .wrap{grid-template-columns:5fr 7fr}}
 .fim{background:var(--tinta);color:var(--branco);padding-block:clamp(56px,8vw,104px) 32px}
 .fim p{margin-top:16px;max-width:36em}
-.fim .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.fim .acoes{margin-top:28px}
 .fim .ligar{background:var(--branco);color:var(--tinta)}
 .fim .outro{background:none;color:var(--branco);box-shadow:inset 0 0 0 2px var(--branco)}
 .fim small{display:block;margin-top:clamp(48px,7vw,88px);font-size:15px;color:var(--cinza-claro);max-width:70ch}
